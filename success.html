@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Request received | ECOVIQ{% endblock %}{% block body %}
+<main class="center-page"><div class="card-box">
+  <div class="success-icon"><svg class="icon"><use href="#i-check"/></svg></div>
+  <span class="eyebrow">Request received</span>
+  <h1>Thank you!</h1>
+  <p>Your {{ request_type|lower }} has been saved with ECOVIQ.</p>
+  <div class="request-number">Request number <b>#{{ order_id }}</b></div>
+  <p>Our team will review your request and contact you using the details you provided.</p>
+  <a class="button primary" href="{{ url_for('home') }}">Back to ECOVIQ</a>
+</div></main>
+<script>try{localStorage.removeItem("ecoviq-cart")}catch(e){}</script>
+{% endblock %}

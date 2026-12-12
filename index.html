@@ -1,0 +1,268 @@
+{% extends "base.html" %}
+{% block body %}
+{% macro icon(name, cls='') %}<svg class="icon {{ cls }}" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="topbar-note">{{ icon('leaf') }} Eco-friendly packaging for businesses across India</span>
+    <div class="topbar-links">
+      <a href="{{ contact.instagram_url }}" target="_blank" rel="noopener">{{ icon('instagram') }}<span>{{ contact.instagram_handle }}</span></a>
+      <a href="mailto:{{ contact.email }}">{{ icon('mail') }}<span>{{ contact.email }}</span></a>
+      <a href="{{ phone_href }}">{{ icon('phone') }}<span>{{ contact.phone }}</span></a>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="ECOVIQ home"><img src="{{ url_for('static', filename='images/ecoviq-logo.jpg') }}" alt="ECOVIQ"></a>
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#why">Why ECOVIQ</a>
+      <a href="#branding">Custom Branding</a>
+      <a href="#process">How It Works</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="quote-button" id="open-cart" type="button">{{ icon('bag') }}<span>Quote list</span><b id="cart-count">0</b></button>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">{{ icon('menu') }}</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">{{ icon('leaf') }} Eco-friendly packaging</span>
+        <h1>Sustainable packaging for a <em>greener tomorrow.</em></h1>
+        <p class="lead">Thoughtful paper-based packaging for cafés, restaurants, retailers and growing brands — with custom branding available on request.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#products">Explore products {{ icon('arrow') }}</a>
+          <a class="button ghost" href="#contact">Get a bulk quote</a>
+        </div>
+        <ul class="hero-points">
+          <li>{{ icon('check') }} Paper bags, boxes, cups &amp; more</li>
+          <li>{{ icon('check') }} Custom logo printing enquiries</li>
+          <li>{{ icon('check') }} Clear guidance on specifications &amp; quantities</li>
+        </ul>
+      </div>
+      <div class="hero-art">
+        <img src="{{ url_for('static', filename='images/hero-products.jpg') }}" alt="ECOVIQ branded paper bag, bottle, pouch, cup and food boxes">
+        <div class="hero-badge">{{ icon('recycle') }}<div><b>Paper-based</b><span>Thoughtful alternatives</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="benefits container" aria-label="Highlights">
+    <div class="benefit">{{ icon('leaf') }}<div><b>Thoughtful alternatives</b><span>Paper-based options for everyday use</span></div></div>
+    <div class="benefit">{{ icon('recycle') }}<div><b>Material awareness</b><span>Clear information on every product</span></div></div>
+    <div class="benefit">{{ icon('check') }}<div><b>Product guidance</b><span>Specs checked before you order</span></div></div>
+    <div class="benefit">{{ icon('heart') }}<div><b>For people &amp; planet</b><span>Packaging with purpose</span></div></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section class="section" id="products">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">The ECOVIQ collection</span>
+        <h2>Our products</h2>
+        <p>Packaging solutions for food, beverages and retail. Add items to your quote list and tell us what you need.</p>
+      </div>
+      <div class="product-grid">
+        {% for p in products %}
+        <article class="product-card">
+          <div class="product-image"><img src="{{ url_for('static', filename='images/' + p.image) }}" alt="{{ p.name }}" loading="lazy"></div>
+          <div class="product-body">
+            <h3>{{ p.name }}</h3>
+            <p>{{ p.description }}</p>
+            <button class="add-cart" type="button" data-id="{{ p.id }}" data-name="{{ p.name }}"><span>Add to quote</span>{{ icon('plus') }}</button>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      <p class="fine-print">Images are illustrative. Specifications, food-contact suitability, minimum quantities and availability are confirmed before any order is accepted.</p>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section tinted" id="why">
+    <div class="container split">
+      <div class="split-image"><img src="{{ url_for('static', filename='images/hero-products.jpg') }}" alt="Paper-based packaging display" loading="lazy"></div>
+      <div class="split-copy">
+        <span class="eyebrow">Why ECOVIQ</span>
+        <h2>Make a thoughtful <em>packaging choice.</em></h2>
+        <p>Single-use plastic can create long-lasting waste when it is not properly collected and managed, and plastic litter can pollute waterways and harm wildlife.</p>
+        <p>Paper-based packaging can be a good fit for many uses. The right choice depends on materials, coatings, reuse and local recycling options — and we help you check those details.</p>
+        <a class="text-link" href="https://www.unep.org/plastic-pollution" target="_blank" rel="noopener">Learn about plastic pollution {{ icon('arrow') }}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUSTOM BRANDING -->
+  <section class="section" id="branding">
+    <div class="container split reverse">
+      <div class="split-copy">
+        <span class="eyebrow">Make it your brand</span>
+        <h2>Packaging that <em>carries your name.</em></h2>
+        <p>ECOVIQ can help you explore custom-branded packaging. Add your logo, brand name or design to suitable bags, food packs, cups and pouches.</p>
+        <ul class="check-list">
+          <li>{{ icon('check') }} Custom logo and brand-name printing</li>
+          <li>{{ icon('check') }} Bag sizes, pack formats and print options</li>
+          <li>{{ icon('check') }} Enquiries welcome from cafés, restaurants, shops and brands</li>
+        </ul>
+        <p class="fine-print">Print method, minimum order quantity and availability depend on the selected product and supplier specification.</p>
+        <a class="button primary" href="#contact">Enquire about branding {{ icon('arrow') }}</a>
+      </div>
+      <div class="branding-visual" aria-hidden="true">
+        <div class="mock-bag">YOUR<em>BRAND</em><span>on every pack</span></div>
+        <div class="mock-cup">YOUR<br>BRAND</div>
+        <div class="mock-pouch">YOUR BRAND</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section tinted" id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>Simple from first enquiry to delivery</h2>
+        <p>No online payment is taken. We confirm every detail with you first.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><div class="step-icon">{{ icon('box') }}</div><b class="step-no">01</b><h3>Choose products</h3><p>Browse the range and add what you need to your quote list with quantities and sizes.</p></article>
+        <article class="step"><div class="step-icon">{{ icon('pen') }}</div><b class="step-no">02</b><h3>Share your details</h3><p>Send your contact details, plus your brand name or logo if you want custom printing.</p></article>
+        <article class="step"><div class="step-icon">{{ icon('send') }}</div><b class="step-no">03</b><h3>We get back to you</h3><p>We confirm pricing, specifications, minimum quantities and delivery before you commit.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section" id="about">
+    <div class="container about">
+      <div>
+        <span class="eyebrow">About ECOVIQ</span>
+        <h2>Simple products. <em>Clear information.</em></h2>
+        <p class="lead-sm">Based in {{ contact.location }}, ECOVIQ helps businesses move towards more thoughtful packaging without the confusion.</p>
+      </div>
+      <div class="about-grid">
+        <article><b>01</b><h3>For your business</h3><p>Options for cafés, restaurants, retailers and growing brands.</p></article>
+        <article><b>02</b><h3>Custom possibilities</h3><p>Ask about sizes, logo printing and bulk quantities.</p></article>
+        <article><b>03</b><h3>Helpful guidance</h3><p>We help you check product specifications for your needs.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="container contact-grid">
+      <div class="contact-info">
+        <span class="eyebrow">Let’s talk packaging</span>
+        <h2>What does your business <em>need?</em></h2>
+        <p>Add products to your quote list, choose quantities and send your request. We will follow up with pricing and availability.</p>
+        <ul class="contact-cards">
+          <li><a href="{{ contact.instagram_url }}" target="_blank" rel="noopener"><span class="c-icon insta">{{ icon('instagram') }}</span><span class="c-text"><small>Instagram</small><b>{{ contact.instagram_handle }}</b></span></a></li>
+          <li><a href="mailto:{{ contact.email }}"><span class="c-icon mail">{{ icon('mail') }}</span><span class="c-text"><small>Email</small><b>{{ contact.email }}</b></span></a></li>
+          <li><a href="{{ phone_href }}"><span class="c-icon phone">{{ icon('phone') }}</span><span class="c-text"><small>Phone</small><b>{{ contact.phone }}</b></span></a></li>
+          <li><a href="{{ wa_href }}" target="_blank" rel="noopener"><span class="c-icon wa">{{ icon('whatsapp') }}</span><span class="c-text"><small>WhatsApp</small><b>{{ contact.whatsapp }}</b></span></a></li>
+          <li><div class="static-card"><span class="c-icon pin">{{ icon('pin') }}</span><span class="c-text"><small>Location</small><b>{{ contact.location }}</b></span></div></li>
+        </ul>
+      </div>
+
+      <form class="contact-form" method="post" enctype="multipart/form-data" action="{{ url_for('place_request') }}" id="order-form">
+        <h3>Send an order request</h3>
+        <input type="hidden" name="cart_json" id="cart-json">
+        <div class="selected-summary" id="selected-summary">No products selected yet. Use “Add to quote” on any product above.</div>
+        <div class="form-grid">
+          <label>Your name *<input name="name" required placeholder="Full name" autocomplete="name"></label>
+          <label>Business name<input name="business" placeholder="Business / café" autocomplete="organization"></label>
+          <label>Phone number *<input name="phone" required type="tel" placeholder="Contact number" autocomplete="tel"></label>
+          <label>Email<input name="email" type="email" placeholder="Email address" autocomplete="email"></label>
+        </div>
+        <label>Request type
+          <select name="request_type"><option>Quote</option><option>Order request</option></select>
+        </label>
+        <label>Delivery address
+          <textarea name="address" rows="2" placeholder="Optional delivery address"></textarea>
+        </label>
+        <label>Additional notes
+          <textarea name="notes" rows="2" placeholder="Sizes, quantities or other requirements"></textarea>
+        </label>
+        <fieldset class="custom-branding-fields">
+          <legend>Custom branding (optional)</legend>
+          <label class="check-label"><input type="checkbox" name="custom_branding" value="yes" id="custom-branding-check"> I want packaging printed with my brand name or logo</label>
+          <div id="branding-extra" class="branding-extra">
+            <label>Your brand name<input name="brand_name" placeholder="Enter your brand name"></label>
+            <label>Branding details<textarea name="branding_details" rows="2" placeholder="Example: logo on both sides of paper bag, one-colour print"></textarea></label>
+            <label>Upload logo (optional)<input type="file" name="logo_file" accept=".png,.jpg,.jpeg,.webp,.pdf"></label>
+            <small>PNG, JPG, WEBP or PDF · Max 4 MB. Final print options and MOQ are confirmed after review.</small>
+          </div>
+        </fieldset>
+        <button class="button primary submit-order" type="submit">Submit request {{ icon('arrow') }}</button>
+        <p class="form-help">No online payment is collected. ECOVIQ confirms pricing, availability and next steps with you.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- QUOTE DRAWER -->
+<div class="shade" id="shade"></div>
+<aside class="cart-drawer" id="cart-drawer" aria-label="Quote list">
+  <div class="drawer-head">
+    <div><span class="eyebrow">Your selection</span><h3>Quote list</h3></div>
+    <button id="close-cart" type="button" aria-label="Close quote list">{{ icon('close') }}</button>
+  </div>
+  <p class="drawer-help">Choose quantities and sizes for the products you need.</p>
+  <div id="cart-lines" class="cart-lines"></div>
+  <button class="button primary drawer-done" id="go-contact" type="button">Continue to request {{ icon('arrow') }}</button>
+</aside>
+
+<a class="float-wa" href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">{{ icon('whatsapp') }}</a>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="footer-logo" href="#home">ECOVIQ</a>
+      <p>Packaging a greener future. Eco-friendly packaging solutions with custom branding options.</p>
+      <div class="social">
+        <a href="{{ contact.instagram_url }}" target="_blank" rel="noopener" aria-label="ECOVIQ on Instagram">{{ icon('instagram') }}</a>
+        <a href="mailto:{{ contact.email }}" aria-label="Email ECOVIQ">{{ icon('mail') }}</a>
+        <a href="{{ phone_href }}" aria-label="Call ECOVIQ">{{ icon('phone') }}</a>
+        <a href="{{ wa_href }}" target="_blank" rel="noopener" aria-label="WhatsApp ECOVIQ">{{ icon('whatsapp') }}</a>
+      </div>
+    </div>
+    <div>
+      <h4>Products</h4>
+      <ul class="footer-list">
+        <li><a href="#products">Paper Bags</a></li><li><a href="#products">Food Boxes</a></li><li><a href="#products">Paper Cups</a></li><li><a href="#products">Pouches</a></li><li><a href="#products">Paper Bottles</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul class="footer-list">
+        <li><a href="#why">Why ECOVIQ</a></li><li><a href="#branding">Custom Branding</a></li><li><a href="#process">How It Works</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact us</h4>
+      <ul class="footer-contact">
+        <li><a href="{{ contact.instagram_url }}" target="_blank" rel="noopener">{{ icon('instagram') }}<span>{{ contact.instagram_handle }}</span></a></li>
+        <li><a href="mailto:{{ contact.email }}">{{ icon('mail') }}<span>{{ contact.email }}</span></a></li>
+        <li><a href="{{ phone_href }}">{{ icon('phone') }}<span>{{ contact.phone }}</span></a></li>
+        <li><span class="plain">{{ icon('pin') }}<span>{{ contact.location }}</span></span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© {{ year }} ECOVIQ. All rights reserved.</span>
+    <a class="admin-link" href="{{ url_for('admin_login') }}">Owner login</a>
+  </div>
+</footer>
+
+{% with messages=get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-wrap">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+{% endblock %}

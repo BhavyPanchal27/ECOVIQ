@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Owner Login | ECOVIQ{% endblock %}{% block body %}
+<main class="center-page"><form class="card-box login-card" method="post">
+  <a class="brand-small" href="/"><img src="{{ url_for('static', filename='images/ecoviq-logo.jpg') }}" alt="ECOVIQ"></a>
+  <span class="eyebrow">Owner access</span>
+  <h1>Dashboard login</h1>
+  <p>Sign in to manage customer requests and products.</p>
+  <label>Username<input name="username" required autocomplete="username"></label>
+  <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+  <button class="button primary" type="submit">Sign in</button>
+  <a class="text-link" href="/">← Back to website</a>
+  {% with messages=get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="flash inline {{ category }}">{{ message }}</div>{% endfor %}{% endwith %}
+</form></main>
+{% endblock %}
